@@ -1,20 +1,45 @@
-# Morrow Café — cafe website concept
+# Morrow Café — website & notification integration
 
-A responsive café concept demonstrating a menu, venue information and an order-request experience. It is a portfolio demonstration rather than a verified commercial deployment.
+Independent café portfolio project demonstrating a responsive menu, order-request tickets, booking requests, and serverless WhatsApp notification endpoints.
 
-## Stack
-HTML, browser JavaScript, Tailwind CDN, Google Fonts and Font Awesome. Third-party assets require network access.
+**[Hosted demo](https://morrow-cafe-azure.vercel.app/)** · [Automated tests](tests/notifications.test.mjs)
 
-## Run locally
-Clone the repository and run `python -m http.server 8000` from its root. Navigate to `http://localhost:8000`.
+## Architecture
 
-## Demonstrated behaviour
-- Responsive navigation and café menu presentation.
-- Order-request ticket layout with dedicated print styles.
-- Accessible focus styles and reduced-motion styling.
+- Responsive HTML and browser JavaScript render menus, collect request details and generate a printable collection ticket.
+- `POST /api/orders` and `POST /api/bookings` validate inputs and call the WhatsApp Cloud API via a shared server-side module.
+- The server sends seven booking or eight order template parameters in the configured order. Credentials and recipient configuration stay server-side.
+- A request is not a confirmed booking, order or payment.
 
-## Limitations
-A generated order request is not a completed sale, and availability, payment processing, live inventory, or order persistence should not be inferred. Any connected database must be configured and tested separately before real customers use it.
+## Run and test
+
+Use Node.js 22 or newer. No package install is required for the mocked endpoint tests.
+
+```sh
+git clone https://github.com/bhigfhavee/morrow-cafe.git
+cd morrow-cafe
+node --test tests/notifications.test.mjs
+python -m http.server 8000
+```
+
+Open http://localhost:8000 for frontend-only preview. To exercise serverless routes locally, use Vercel development tooling; the Python server cannot serve them.
+
+The test suite mocks the provider (no real messages). It covers template parameter order, HTTP method handling, validation, missing configuration and provider failures.
+
+## Configuration
+
+Copy the variable names from [`.env.example`](.env.example) to the deployment environment. Use a Meta WhatsApp Business account with an approved matching template. Never commit real credentials.
+
+Booking template fields: reference, name, phone, guests, date, time, notes.
+
+Order template fields: reference, name, phone, collection date, collection time, items, estimated total, notes.
+
+The static demo can run without these credentials, but automatic notifications return a clear configuration error.
+
+## Scope and release gates
+
+This is an independent portfolio concept, not an official commercial website. The browser prepares request details and the server sends notifications only if configured. It does not persist orders, verify pricing or inventory, or process payments. Before public real-order use, add server-side availability and pricing checks, abuse protection and distributed rate limiting, consent/privacy controls, and hosted integration testing. Provider configuration and actual outbound delivery have not been verified by the mocked tests.
 
 ## Manual QA
-Check mobile menu, menu presentation, order-request workflow, printed ticket layout, keyboard focus, reduced motion and network-dependent resources.
+
+Verify responsive navigation, menu, print ticket, booking form, keyboard navigation, reduced motion and third-party asset loading. Check provider delivery only with an approved testing recipient and configured credentials.
