@@ -6,7 +6,7 @@ Independent café portfolio project demonstrating a responsive menu, order-reque
 
 ## Architecture
 
-- Responsive HTML and browser JavaScript render menus, collect request details and generate a printable collection ticket.
+- Responsive HTML and browser JavaScript render menus, generate local-only sample order and booking tickets without transmitting form data.
 - `POST /api/orders` and `POST /api/bookings` validate inputs and call the WhatsApp Cloud API via a shared server-side module.
 - The server sends seven booking or eight order template parameters in the configured order. Credentials and recipient configuration stay server-side.
 - A request is not a confirmed booking, order or payment.
@@ -34,11 +34,11 @@ Booking template fields: reference, name, phone, guests, date, time, notes.
 
 Order template fields: reference, name, phone, collection date, collection time, items, estimated total, notes.
 
-The static demo can run without these credentials, but automatic notifications return a clear configuration error.
+The public demo never calls the notification routes. These optional endpoints are integration examples; configure only for an authorized real-business deployment.
 
 ## Scope and release gates
 
-This is an independent portfolio concept, not an official commercial website. The browser prepares request details and the server sends notifications only if configured. It does not persist orders, verify pricing or inventory, or process payments. Before public real-order use, add server-side availability and pricing checks, abuse protection and distributed rate limiting, consent/privacy controls, and hosted integration testing. Provider configuration and actual outbound delivery have not been verified by the mocked tests.
+This is an independent portfolio concept, not an official commercial website. The browser generates preview tickets only. Optional server routes remain separate from the demo. It does not persist orders, verify pricing or inventory, or process payments. Before enabling live orders, add server-side availability and pricing checks, abuse protection and distributed rate limiting, consent/privacy controls, and hosted integration testing. Provider configuration and actual outbound delivery have not been verified by the mocked tests.
 
 ## Manual QA
 

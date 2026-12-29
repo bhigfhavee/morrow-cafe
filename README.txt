@@ -1,11 +1,11 @@
 MORROW CAFE - VERCEL NOTIFICATION STARTER
 
-This bundle contains the static website plus Vercel serverless endpoints for order and booking WhatsApp template notifications.
+The public site is a local-only portfolio concept. Forms generate preview tickets without transmitting data. Optional serverless notification endpoints are an integration example for a separately configured real business.
 
 IMPORTANT: Notifications will NOT work until you have configured a Meta WhatsApp Business Platform Cloud API access token, phone number ID, and approved message templates that exactly match the names and number of body placeholders configured here.
 
 Required Vercel environment variables:
-OWNER_WHATSAPP=2348050620968
+OWNER_WHATSAPP=
 META_ACCESS_TOKEN= (secret from Meta)
 META_PHONE_NUMBER_ID= (Meta WhatsApp phone number ID)
 META_GRAPH_API_VERSION=v22.0 (or a currently supported version)
