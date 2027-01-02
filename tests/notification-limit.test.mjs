@@ -37,5 +37,16 @@ test('disposable Redis enforces shared budgets atomically and denied requests do
       assert.equal(redis('GET',globalKey), '2');
       assert.ok(Number(redis('TTL',globalKey)) > 0);
       assert.ok(Number(redis('TTL',ip1)) > 0);
+      // A corrupt per-network counter must not debit shared capacity.
+      for (const bad of ['-3','0','1.5','1e2','invalid']) {
+        redis('SET',globalKey,'1','EX','60');
+        redis('SET',ip1,bad,'EX','30');
+        assert.ok(Number.isNaN(attempt(ip1)));
+        assert.equal(redis('GET',globalKey),'1');
+      }
+      redis('SET',ip1,'1','EX','120');
+      assert.ok(Number.isNaN(attempt(ip1)));
+      assert.equal(redis('GET',globalKey),'1');
     } finally { redis('DEL',globalKey,ip1,ip2); }
 });
+
